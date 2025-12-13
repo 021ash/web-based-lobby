@@ -7,7 +7,7 @@ export const dialogueData = {
   tv: `TODO`,
   bed: `TODO`,
   resume: `This is my desk and on it is my resume. <a href="https://drive.google.com/file/d/1hpT8fgZVNe01Xo2tIbTpPGfz35h3MoOH/view?usp=sharing">Check it out?</a>
-  Contact me at jslegend@protonmail.com if you have any interesting job opportunities!`,
+  Contact me at ashwin007linson@gmail.com if you have any interesting job opportunities!`,
   projects: `TODO`,
   library: `TODO`,
   exit: `Bye`

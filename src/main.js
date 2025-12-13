@@ -55,13 +55,24 @@ k.scene("main", async ()=>{
         ]);
 
         if (boundary.name) {
-          player.onCollide(boundary.name, () => {
-            player.isInDialogue = true;
-            displayDialogue(
-              "TODO",
-              () => (player.isInDialogue = false)
-            );
-          });
+          if (boundary.name) {
+  player.onCollide(boundary.name, () => {
+    console.log("Collision detected! isInDialogue:", player.isInDialogue); // ADD THIS
+    
+    if (player.isInDialogue) return;
+    
+    player.isInDialogue = true;
+    console.log("Setting isInDialogue to true"); // ADD THIS
+    
+    displayDialogue(
+      "TODO",
+      () => {
+        console.log("Callback called - setting isInDialogue to false"); // ADD THIS
+        player.isInDialogue = false;
+      }
+    );
+  });
+}
         }
       }
 
@@ -88,7 +99,7 @@ k.scene("main", async ()=>{
   });
 
   k.onUpdate(() => {
-    k.camPos(player.pos.x,player.pos.y + 100)
+    k.camPos(player.pos.x,player.pos.y - 100)
   });
   k.onMouseDown((mouseBtn) =>{
     if(mouseBtn != "left" || player.isInDialogue) return;
@@ -148,6 +159,53 @@ k.scene("main", async ()=>{
       player.play("idle-side");
     });
 
+    
+    k.onKeyDown(()=>{
+      console.log("Key pressed. isInDialogue:", player.isInDialogue)
+      if(player.isInDialogue) return;
+
+      if (k.isKeyDown("d")){
+        player.move(+player.speed,0)
+      player.flipX = false;
+      if (player.curAnim() != "walk-side") player.play("walk-side")
+      player.direction = "right";
+      return;
+      }
+      if (k.isKeyDown("a")){
+        player.move(-player.speed,0)
+      player.flipX = true;
+      if (player.curAnim() != "walk-side") player.play("walk-side")
+      player.direction = "left";
+      return;
+      }
+
+      if (k.isKeyDown("w")){
+        player.move(0,-player.speed)
+        if (player.curAnim() != "walk-up") player.play("walk-up")
+        player.direction = "up";
+        return;
+      }
+
+      if (k.isKeyDown("s")){
+        player.move(0,+player.speed)
+        if (player.curAnim() != "walk-down") player.play("walk-down")
+        player.direction = "down";
+        return;
+      }
+
+});
+
+    k.onKeyRelease(()=> {
+      if (player.direction === "down"){
+        player.play("idle-down");
+        return;
+      }
+      if (player.direction === "up"){
+        player.play("idle-up");
+        return;
+      }
+      player.play("idle-side");
+    });
 });
 
 

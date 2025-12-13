@@ -1,4 +1,4 @@
-import { scaleFactor } from "./constants";
+import { dialogueData, scaleFactor } from "./constants";
 import { k } from "./kaboomCtx";
 import { displayDialogue, setCamScale } from "./utils";
 
@@ -65,7 +65,7 @@ k.scene("main", async ()=>{
     console.log("Setting isInDialogue to true"); // ADD THIS
     
     displayDialogue(
-      "TODO",
+      dialogueData[boundary.name],
       () => {
         console.log("Callback called - setting isInDialogue to false"); // ADD THIS
         player.isInDialogue = false;
